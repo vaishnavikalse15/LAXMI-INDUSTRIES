@@ -13,9 +13,8 @@ app.use(express.json({ limit: '50mb' }));
 
 // MongoDB Connection
 
-mongoose.connect('mongodb+srv://gayatritasalwar_db_user:<230705>@cluster0.hm40gg8.mongodb.net/?Laxmi_contractor=Cluster0')
+mongoose.connect(process.env.MONGODB_URI)
   .catch(err => console.error('❌ MongoDB error:', err));
-
 // ========== USER SCHEMA ==========
 const userSchema = new mongoose.Schema({
   email: { type: String, required: true, unique: true },
@@ -310,6 +309,7 @@ const initDefaultUsers = async () => {
 
 initDefaultUsers();
 
-app.listen(PORT, () => {
-  console.log(`🚀 Server running on http://localhost:${PORT}`);
-});
+// Your all routes and logic here...
+
+// Vercel ke liye export (SABSE NEECHE)
+module.exports = app;
